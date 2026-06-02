@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À Propos - Smart Hospital</title>
+  <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .bg-gradient {
+    background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+  }
+  .hero {
+    padding: 120px 0 60px;
+    color: white;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 20px auto;
+  }
+  .section-title {
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #3931af;
+  }
+  .service-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    transition: transform 0.3s;
+    text-align: center;
+  }
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  .service-card i {
+    font-size: 2.5rem;
+    color: #0062cc;
+    margin-bottom: 15px;
+  }
+  .stat-box {
+    background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .stat-box h3 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  footer {
+    background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-gradient">
+  <div class="container">
+    <a class="navbar-brand js-scroll-trigger" href="index.php" style="font-family: 'IBM Plex Sans', sans-serif;"><h5><i class="fa fa-user-plus" aria-hidden="true"></i>&nbsp SMART HOSPITAL</h5></a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item" style="margin-right: 40px;">
+          <a class="nav-link" href="index.php" style="color: white;"><h6>ACCUEIL</h6></a>
+        </li>
+        <li class="nav-item" style="margin-right: 40px;">
+          <a class="nav-link" href="services.html" style="color: white;"><h6>À PROPOS</h6></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.php" style="color: white;"><h6>CONTACT</h6></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero bg-gradient">
+  <div class="container">
+    <h1>Smart Hospital</h1>
+    <p class="lead">Votre santé, notre priorité</p>
+    <p>Fondé à Conakry, Smart Hospital est un établissement de santé moderne dédié à offrir des soins médicaux de qualité à toute la population guinéenne. Notre équipe de médecins et spécialistes met son expertise à votre service 24h/24.</p>
+  </div>
+</section>
+
+<section class="container" style="padding: 60px 0;">
+  <h2 class="text-center section-title">Nos Services</h2>
+  <div class="row">
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-stethoscope"></i><h5>Médecine Générale</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-child"></i><h5>Pédiatrie</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-female"></i><h5>Maternité / Gynécologie</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-heartbeat"></i><h5>Cardiologie</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-bug"></i><h5>Paludologie</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-plus-square"></i><h5>Chirurgie</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-ambulance"></i><h5>Urgences 24h/24</h5></div></div>
+    <div class="col-md-3 col-sm-6"><div class="service-card"><i class="fa fa-flask"></i><h5>Laboratoire d'analyses</h5></div></div>
+  </div>
+</section>
+
+<section class="container" style="padding: 40px 0;">
+  <div class="row">
+    <div class="col-md-3 col-sm-6"><div class="stat-box"><h3>50+</h3><p>Médecins</p></div></div>
+    <div class="col-md-3 col-sm-6"><div class="stat-box"><h3>10 000+</h3><p>Patients</p></div></div>
+    <div class="col-md-3 col-sm-6"><div class="stat-box"><h3>5</h3><p>Spécialités</p></div></div>
+    <div class="col-md-3 col-sm-6"><div class="stat-box"><h3>24h/24</h3><p>Service</p></div></div>
+  </div>
+</section>
+
+<section class="container" style="padding: 40px 0 60px;">
+  <h2 class="text-center section-title">Notre Mission</h2>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <p style="font-size: 1.1rem; line-height: 1.8; text-align: center;">
+        Offrir des soins de santé accessibles, abordables et de haute qualité à chaque patient, 
+        dans le respect de la dignité humaine. Nous nous engageons à innover constamment pour 
+        améliorer la santé et le bien-être de la communauté guinéenne.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 Smart Hospital - Hôpital de Conakry, Guinée. Tous droits réservés.</p>
+    <p><i class="fa fa-phone"></i> +224 622 33 44 55 | <i class="fa fa-envelope"></i> contact@smarthospital.gn</p>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
+</html>
