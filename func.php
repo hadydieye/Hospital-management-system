@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("config.php");
+include("include/config.php");
 
 if(isset($_POST['patsub'])){
     if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
@@ -28,7 +28,7 @@ if(isset($_POST['patsub'])){
         }
     }
     echo "<script>alert('Email ou mot de passe incorrect. Essayez encore !');
-          window.location.href = 'index1.php';</script>";
+          window.location.href = 'login.php';</script>";
     mysqli_stmt_close($stmt);
 }
 
@@ -40,11 +40,12 @@ if(isset($_POST['doc_sub']))
     $doctor = $_POST['doctor'];
     $dpassword = $_POST['dpassword'];
     $demail = $_POST['demail'];
+    $spec = $_POST['special'] ?? '';
     $docFees = $_POST['docFees'];
     $pass_hash = password_hash($dpassword, PASSWORD_DEFAULT);
-    $query = "INSERT INTO doctb(username, password, email, docFees) VALUES (?, ?, ?, ?)";
+    $query = "INSERT INTO doctb(username, password, email, spec, docFees) VALUES (?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($con, $query);
-    mysqli_stmt_bind_param($stmt, "sssd", $doctor, $pass_hash, $demail, $docFees);
+    mysqli_stmt_bind_param($stmt, "ssssd", $doctor, $pass_hash, $demail, $spec, $docFees);
     mysqli_stmt_execute($stmt);
     if (mysqli_stmt_affected_rows($stmt) > 0)
         header("Location: adddoc.php");

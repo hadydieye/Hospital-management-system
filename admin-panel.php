@@ -108,13 +108,13 @@ function generate_bill(){
   $result = mysqli_stmt_get_result($stmt);
   while($row = mysqli_fetch_array($result)){
     $output .= '
-    <label> Patient ID : </label>'.$row["pid"].'<br/><br/>
-    <label> Appointment ID : </label>'.$row["ID"].'<br/><br/>
-    <label> Patient Name : </label>'.$row["fname"].' '.$row["lname"].'<br/><br/>
-    <label> Doctor Name : </label>'.$row["doctor"].'<br/><br/>
-    <label> Appointment Date : </label>'.$row["appdate"].'<br/><br/>
-    <label> Appointment Time : </label>'.$row["apptime"].'<br/><br/>
-    <label> Disease : </label>'.$row["disease"].'<br/><br/>
+    <label> ID Patient : </label>'.$row["pid"].'<br/><br/>
+    <label> ID Rendez-vous : </label>'.$row["ID"].'<br/><br/>
+    <label> Nom du patient : </label>'.$row["fname"].' '.$row["lname"].'<br/><br/>
+    <label> Nom du m&eacute;decin : </label>'.$row["doctor"].'<br/><br/>
+    <label> Date du RDV : </label>'.$row["appdate"].'<br/><br/>
+    <label> Heure du RDV : </label>'.$row["apptime"].'<br/><br/>
+    <label> Maladie : </label>'.$row["disease"].'<br/><br/>
     <label> Allergies : </label>'.$row["allergy"].'<br/><br/>
     <label> Prescription : </label>'.$row["prescription"].'<br/><br/>
     <label> Montant pay&eacute; : </label>'.number_format($row["docFees"], 0, ',', ' ').' GNF<br/>
@@ -377,11 +377,11 @@ function get_specs(){
                   <div class="col-md-8">
                     <select name="apptime" class="form-control" id="apptime" required="required">
                       <option value="" disabled selected>Choisir l'heure</option>
-                      <option value="08:00:00">8:00 AM</option>
-                      <option value="10:00:00">10:00 AM</option>
-                      <option value="12:00:00">12:00 PM</option>
-                      <option value="14:00:00">2:00 PM</option>
-                      <option value="16:00:00">4:00 PM</option>
+                      <option value="08:00:00">08:00</option>
+                      <option value="10:00:00">10:00</option>
+                      <option value="12:00:00">12:00</option>
+                      <option value="14:00:00">14:00</option>
+                      <option value="16:00:00">16:00</option>
                     </select>
 
                   </div><br><br>
@@ -450,7 +450,7 @@ function get_specs(){
 
 	                        <a href="admin-panel.php?ID=<?php echo htmlspecialchars($row['ID'])?>&cancel=update&csrf_token=<?php echo $csrf_token; ?>" 
                               onClick="return confirm('&Ecirc;tes-vous s&ucirc;r de vouloir annuler ?')"
-                              title="Cancel Appointment" tooltip-placement="top" tooltip="Remove"><button class="btn btn-danger">Annuler</button></a>
+                              title="Annuler le rendez-vous"><button class="btn btn-danger">Annuler</button></a>
 	                        <?php } else {
 
                                 echo "Annul&eacute;";
@@ -528,15 +528,7 @@ function get_specs(){
 
 
       <div class="tab-pane fade" id="list-messages" role="tabpanel" aria-labelledby="list-messages-list">...</div>
-      <div class="tab-pane fade" id="list-settings" role="tabpanel" aria-labelledby="list-settings-list">
-        <form class="form-group" method="post" action="func.php">
-          <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
-          <label>Nom du m&eacute;decin: </label>
-          <input type="text" name="name" placeholder="Entrez le nom" class="form-control">
-          <br>
-          <input type="submit" name="doc_sub" value="Ajouter un m&eacute;decin" class="btn btn-primary">
-        </form>
-      </div>
+      <div class="tab-pane fade" id="list-settings" role="tabpanel" aria-labelledby="list-settings-list">...</div>
        <div class="tab-pane fade" id="list-attend" role="tabpanel" aria-labelledby="list-attend-list">...</div>
     </div>
   </div>
@@ -544,8 +536,8 @@ function get_specs(){
    </div>
     <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.10.1/sweetalert2.all.min.js">
    </script>

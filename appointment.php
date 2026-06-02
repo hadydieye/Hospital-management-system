@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("config.php");
+include("include/config.php");
 
 if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
     die('Validation CSRF échouée');

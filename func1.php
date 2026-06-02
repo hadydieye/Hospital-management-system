@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("config.php");
+include("include/config.php");
 
 if(isset($_POST['docsub1'])){
     if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
@@ -22,7 +22,7 @@ if(isset($_POST['docsub1'])){
         }
     }
     echo "<script>alert('Nom d\'utilisateur ou mot de passe incorrect. Essayez encore !');
-          window.location.href = 'index.php';</script>";
+          window.location.href = 'login.php';</script>";
     mysqli_stmt_close($stmt);
 }
 ?>

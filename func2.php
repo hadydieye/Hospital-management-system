@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("config.php");
+include("include/config.php");
 
 if(isset($_POST['patsub1'])){
     if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
@@ -21,7 +21,7 @@ if(isset($_POST['patsub1'])){
 
     if (!preg_match('/^\+224[0-9]{9}$/', $contact)) {
         echo "<script>alert('Numéro de téléphone invalide. Il doit commencer par +224 suivi de 9 chiffres.');
-              window.location.href='index.php';</script>";
+              window.location.href='login.php';</script>";
         exit;
     }
 
@@ -32,7 +32,7 @@ if(isset($_POST['patsub1'])){
     mysqli_stmt_store_result($check_stmt);
     if (mysqli_stmt_num_rows($check_stmt) > 0) {
         echo "<script>alert('Cet email est déjà enregistré. Veuillez en utiliser un autre.');
-              window.location.href='index.php';</script>";
+              window.location.href='login.php';</script>";
         mysqli_stmt_close($check_stmt);
         exit;
     }
@@ -58,7 +58,7 @@ if(isset($_POST['patsub1'])){
     }
     else {
         echo "<script>alert('Échec de l\'inscription. Veuillez réessayer !');
-              window.location.href = 'index.php';</script>";
+              window.location.href = 'login.php';</script>";
         exit;
     }
     mysqli_stmt_close($stmt);
@@ -88,11 +88,12 @@ if(isset($_POST['doc_sub']))
     $doctor    = $_POST['doctor'];
     $dpassword = $_POST['dpassword'];
     $demail    = $_POST['demail'];
+    $spec      = $_POST['special'] ?? '';
     $docFees   = $_POST['docFees'];
     $pass_hash = password_hash($dpassword, PASSWORD_DEFAULT);
-    $query = "INSERT INTO doctb(username, password, email, docFees) VALUES (?, ?, ?, ?)";
+    $query = "INSERT INTO doctb(username, password, email, spec, docFees) VALUES (?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($con, $query);
-    mysqli_stmt_bind_param($stmt, "sssd", $doctor, $pass_hash, $demail, $docFees);
+    mysqli_stmt_bind_param($stmt, "ssssd", $doctor, $pass_hash, $demail, $spec, $docFees);
     mysqli_stmt_execute($stmt);
     if (mysqli_stmt_affected_rows($stmt) > 0)
         header("Location: adddoc.php");

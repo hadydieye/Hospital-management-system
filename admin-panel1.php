@@ -299,7 +299,7 @@ if(isset($_POST['docsub1']))
                         <td>$spec</td>
                         <td>$email</td>
                         <td>********</td>
-                        <td>$docFees</td>
+                        <td><?php echo number_format($docFees, 0, ',', ' ');?> GNF</td>
                       </tr>";
                     }
                     mysqli_stmt_close($stmt);
@@ -479,7 +479,7 @@ if(isset($_POST['docsub1']))
                         <td><?php echo htmlspecialchars($row['email']);?></td>
                         <td><?php echo htmlspecialchars($row['contact']);?></td>
                         <td><?php echo htmlspecialchars($row['doctor']);?></td>
-                        <td><?php echo htmlspecialchars($row['docFees']);?></td>
+                        <td><?php echo number_format($row['docFees'], 0, ',', ' ');?> GNF</td>
                         <td><?php echo htmlspecialchars($row['appdate']);?></td>
                         <td><?php echo htmlspecialchars($row['apptime']);?></td>
                         <td>
@@ -548,7 +548,7 @@ if(isset($_POST['docsub1']))
                   <div class="col-md-8"><input type="email"  class="form-control" name="demail" required></div><br><br>
                   
                 </div>
-          <input type="submit" name="docsub1" value="Supprimer un m&eacute;decin" class="btn btn-primary" onclick="confirm('Voulez-vous vraiment supprimer ?')">
+          <input type="submit" name="docsub1" value="Supprimer un m&eacute;decin" class="btn btn-primary" onclick="return confirm('Voulez-vous vraiment supprimer ?')">
         </form>
       </div>
 
@@ -607,8 +607,8 @@ if(isset($_POST['docsub1']))
    </div>
     <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.10.1/sweetalert2.all.min.js"></script>
   </body>
