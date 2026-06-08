@@ -1,6 +1,6 @@
 <?php
-include("header.php");
 include("include/config.php");
+include("header.php");
 ?>
 <!DOCTYPE html>
 <html lang="fr">

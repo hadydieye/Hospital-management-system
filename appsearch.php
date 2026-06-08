@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -25,7 +28,7 @@ if(isset($_POST['app_search_submit']))
     $row=mysqli_fetch_array($result);
     if(!$row || ($row['fname']=="" && $row['lname']=="" && $row['email']=="" && $row['contact']=="" && $row['doctor']=="" && $row['docFees']=="" && $row['appdate']=="" && $row['apptime']=="")){
         echo "<script> alert('Aucune entr&eacute;e trouv&eacute;e! Veuillez entrer des d&eacute;tails valides'); 
-              window.location.href = 'admin-panel1.php#list-doc';</script>";
+              window.location.href = 'admin-panel.php#list-doc';</script>";
     }
     else {
         echo "<div class='container-fluid' style='margin-top:50px;'>
@@ -79,7 +82,7 @@ if(isset($_POST['app_search_submit']))
             <td>".htmlspecialchars($apptime)."</td>
             <td>".htmlspecialchars($appstatus)."</td>
           </tr>";
-    echo "</tbody></table><center><a href='admin-panel1.php' class='btn btn-light'>Retour au tableau de bord</a></div></center></div></div></div>";
+    echo "</tbody></table><center><a href='admin-panel.php' class='btn btn-light'>Retour au tableau de bord</a></div></center></div></div></div>";
   }
     mysqli_stmt_close($stmt);
   }
