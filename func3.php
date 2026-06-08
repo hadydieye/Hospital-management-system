@@ -15,9 +15,9 @@ if(isset($_POST['adsub'])){
     $result = mysqli_stmt_get_result($stmt);
     if ($row = mysqli_fetch_assoc($result)) {
         if (password_verify($password, $row['password'])) {
-            $_SESSION['username'] = $row['username'];
+            $_SESSION['admin_name'] = $row['username'];
             session_regenerate_id(true);
-            header("Location: admin-panel1.php");
+            header("Location: admin-panel.php");
             exit;
         }
     }
@@ -39,19 +39,6 @@ if(isset($_POST['update_data']))
     mysqli_stmt_execute($stmt);
     if (mysqli_stmt_affected_rows($stmt) > 0)
         header("Location: updated.php");
-    mysqli_stmt_close($stmt);
-}
-
-function display_docs()
-{
-    global $con;
-    $query = "SELECT username, docFees, spec FROM doctb ORDER BY username";
-    $stmt = mysqli_prepare($con, $query);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-    while ($row = mysqli_fetch_array($result)) {
-        echo '<option value="'.htmlspecialchars($row['username']).'">'.htmlspecialchars($row['username']).'</option>';
-    }
     mysqli_stmt_close($stmt);
 }
 

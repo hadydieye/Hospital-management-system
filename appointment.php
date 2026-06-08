@@ -34,13 +34,13 @@ if (mysqli_stmt_num_rows($check_stmt) == 0) {
     mysqli_stmt_execute($stmt);
 
     if (mysqli_stmt_affected_rows($stmt) > 0) {
-        echo "<script>alert('Rendez-vous créé avec succès !'); window.location.href='admin-panel.php';</script>";
+        echo "<script>alert('Rendez-vous créé avec succès !'); window.location.href='patient-panel.php';</script>";
     } else {
-        echo "<script>alert('Impossible de traiter votre demande. Veuillez réessayer !'); window.location.href='admin-panel.php';</script>";
+        echo "<script>alert('Impossible de traiter votre demande. Veuillez réessayer !'); window.location.href='patient-panel.php';</script>";
     }
     mysqli_stmt_close($stmt);
 } else {
-    echo "<script>alert('Le médecin n\'est pas disponible à cette heure. Veuillez choisir un autre créneau !'); window.location.href='admin-panel.php';</script>";
+    echo "<script>alert('Le médecin n\'est pas disponible à cette heure. Veuillez choisir un autre créneau !'); window.location.href='patient-panel.php';</script>";
     mysqli_stmt_close($check_stmt);
 }
 ?>

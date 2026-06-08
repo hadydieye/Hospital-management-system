@@ -19,8 +19,8 @@ Accès : [http://localhost:8000](http://localhost:8000)
 | Rôle | Identifiant | Mot de passe |
 |------|------------|-------------|
 | Admin (Réceptionniste) | `admin` | `admin123` |
-| Médecin | `Mamadou Diallo` | `mamadou123` |
-| Patient | `mamadou.diallo@email.gn` | `patient123` |
+| Médecins (tous) | nom d'utilisateur (ex: `Mamadou`, `Aissatou`) | `doctor123` |
+| Patients (tous) | email (ex: `mamadou.diallo@email.gn`) | `patient123` |
 
 ## Technologies
 
@@ -62,13 +62,13 @@ Accès : [http://localhost:8000](http://localhost:8000)
 ```
 ├── index.php              # Page d'accueil (landing)
 ├── login.php              # Page d'authentification centralisée
-├── admin-panel.php        # Dashboard patient
-├── admin-panel1.php       # Dashboard admin
+├── patient-panel.php      # Dashboard patient
+├── admin-panel.php        # Dashboard admin (réceptionniste)
 ├── doctor-panel.php       # Dashboard médecin
-├── func.php               # Auth patient + CRUD docteur
+├── func.php               # Auth patient
 ├── func1.php              # Auth médecin
 ├── func2.php              # Inscription patient
-├── func3.php              # Auth admin
+├── func3.php              # Auth admin + CRUD docteur
 ├── appointment.php        # Création de rendez-vous
 ├── prescribe.php          # Prescription médicale
 ├── search.php             # Recherche patient (médecin)

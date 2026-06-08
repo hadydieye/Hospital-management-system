@@ -45,7 +45,7 @@ if(isset($_POST['patsub1'])){
     mysqli_stmt_execute($stmt);
 
     if (mysqli_stmt_affected_rows($stmt) > 0) {
-        $_SESSION['username'] = $fname . " " . $lname;
+        $_SESSION['patient_name'] = $fname . " " . $lname;
         $_SESSION['fname']    = $fname;
         $_SESSION['lname']    = $lname;
         $_SESSION['gender']   = $gender;
@@ -53,7 +53,7 @@ if(isset($_POST['patsub1'])){
         $_SESSION['email']    = $email;
         $_SESSION['pid']      = mysqli_insert_id($con);
         session_regenerate_id(true);
-        header("Location: admin-panel.php");
+        header("Location: patient-panel.php");
         exit;
     }
     else {
@@ -61,42 +61,6 @@ if(isset($_POST['patsub1'])){
               window.location.href = 'login.php';</script>";
         exit;
     }
-    mysqli_stmt_close($stmt);
-}
-
-if(isset($_POST['update_data']))
-{
-    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
-        die('Validation CSRF échouée');
-    }
-    $contact = $_POST['contact'];
-    $status  = $_POST['status'];
-    $query = "UPDATE appointmenttb SET payment = ? WHERE contact = ?";
-    $stmt = mysqli_prepare($con, $query);
-    mysqli_stmt_bind_param($stmt, "ss", $status, $contact);
-    mysqli_stmt_execute($stmt);
-    if (mysqli_stmt_affected_rows($stmt) > 0)
-        header("Location: updated.php");
-    mysqli_stmt_close($stmt);
-}
-
-if(isset($_POST['doc_sub']))
-{
-    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
-        die('Validation CSRF échouée');
-    }
-    $doctor    = $_POST['doctor'];
-    $dpassword = $_POST['dpassword'];
-    $demail    = $_POST['demail'];
-    $spec      = $_POST['special'] ?? '';
-    $docFees   = $_POST['docFees'];
-    $pass_hash = password_hash($dpassword, PASSWORD_DEFAULT);
-    $query = "INSERT INTO doctb(username, password, email, spec, docFees) VALUES (?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($con, $query);
-    mysqli_stmt_bind_param($stmt, "ssssd", $doctor, $pass_hash, $demail, $spec, $docFees);
-    mysqli_stmt_execute($stmt);
-    if (mysqli_stmt_affected_rows($stmt) > 0)
-        header("Location: adddoc.php");
     mysqli_stmt_close($stmt);
 }
 ?>

@@ -1,9 +1,6 @@
-<!DOCTYPE html>
 <?php 
 session_start();
-session_regenerate_id(true);
 include('include/checklogin.php');
-include('func1.php');
 include('include/config.php');
 check_doctor_auth();
 $doctor = $_SESSION['dname'];
@@ -30,148 +27,257 @@ if(isset($_GET['cancel']))
 }
 
 ?>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.min.css">
-    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png" />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    
-    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
-      <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Smart Hospital </a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-    <style >
-      .btn-outline-light:hover{
-        color: #25bef7;
-        background-color: #f8f9fa;
-        border-color: #f8f9fa;
-      }
-    </style>
-
-  <style >
-    .bg-primary {
-    background: -webkit-linear-gradient(left, #3931af, #00c6ff);
-}
-.list-group-item.active {
-    z-index: 2;
-    color: #fff;
-    background-color: #342ac1;
-    border-color: #007bff;
-}
-.text-primary {
-    color: #342ac1!important;
-}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #f4f7fc;
+      padding-top: 70px;
+    }
+    .navbar {
+      background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+    }
+    .navbar-brand {
+      font-weight: 700;
+    }
+    .welcome-bar {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .welcome-bar h4 {
+      margin: 0;
+      color: #342ac1;
+      font-weight: 600;
+    }
+    .welcome-bar .badge-info {
+      background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+    .sidebar-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .sidebar-card .list-group-item {
+      border: none;
+      border-radius: 8px !important;
+      margin-bottom: 4px;
+      color: #555;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .sidebar-card .list-group-item:hover {
+      background: #f0f2ff;
+      color: #342ac1;
+    }
+    .sidebar-card .list-group-item.active {
+      background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+      color: #fff;
+    }
+    .content-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      min-height: 500px;
+    }
+    .dash-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+      cursor: pointer;
+    }
+    .dash-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    .dash-card .icon-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 28px;
+    }
+    .dash-card .icon-circle.blue {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+    .dash-card .icon-circle.green {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .dash-card h5 {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .dash-card p {
+      color: #777;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .table thead th {
+      background: #f8f9ff;
+      color: #342ac1;
+      font-weight: 600;
+      border-bottom: 2px solid #e0e0ff;
+      white-space: nowrap;
+    }
+    .table td {
+      vertical-align: middle;
+    }
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .status-badge.active {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .status-badge.cancelled {
+      background: #fbe9e7;
+      color: #c62828;
+    }
+    .status-badge.doctor-cancelled {
+      background: #fff3e0;
+      color: #e65100;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+    }
+    .search-bar .form-control {
+      border-radius: 20px 0 0 20px;
+      border: none;
+      min-width: 200px;
+    }
+    .search-bar .btn-search {
+      border-radius: 0 20px 20px 0;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+    }
+    .search-bar .btn-search:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    @media (max-width: 768px) {
+      .sidebar-card { margin-bottom: 20px; }
+      .search-bar .form-control { min-width: 120px; }
+    }
   </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="fa fa-user-plus"></i> Smart Hospital</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <form class="form-inline search-bar" method="post" action="search.php">
+              <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
+              <input class="form-control" type="text" placeholder="Contact patient" name="contact">
+              <button type="submit" class="btn btn-search" name="search_submit"><i class="fa fa-search"></i></button>
+            </form>
+          </li>
+          <li class="nav-item ml-3">
+            <a class="nav-link" href="logout1.php"><i class="fa fa-sign-out"></i> D&eacute;connexion</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-     <ul class="navbar-nav mr-auto">
-       <li class="nav-item">
-        <a class="nav-link" href="logout1.php"><i class="fa fa-sign-out" aria-hidden="true"></i>D&eacute;connexion</a>
-      </li>
-       <li class="nav-item">
-        <a class="nav-link" href="#"></a>
-      </li>
-    </ul>
-    <form class="form-inline my-2 my-lg-0" method="post" action="search.php">
-      <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
-      <input class="form-control mr-sm-2" type="text" placeholder="Num&eacute;ro de contact" aria-label="Search" name="contact">
-      <input type="submit" class="btn btn-outline-light" id="inputbtn" name="search_submit" value="Rechercher">
-    </form>
-  </div>
-</nav>
-  </head>
-  <style type="text/css">
-    button:hover{cursor:pointer;}
-    #inputbtn:hover{cursor:pointer;}
-  </style>
-  <body style="padding-top:50px;">
-   <div class="container-fluid" style="margin-top:50px;">
-    <h3 style = "margin-left: 40%; padding-bottom: 20px;font-family:'IBM Plex Sans', sans-serif;"> Bienvenue &nbsp<?php echo htmlspecialchars($_SESSION['dname']) ?>  </h3>
+  <div class="container">
+    <div class="welcome-bar">
+      <h4><i class="fa fa-user-md" style="color:#342ac1;"></i> Dr. <?php echo htmlspecialchars($doctor) ?></h4>
+      <span class="badge badge-info"><i class="fa fa-stethoscope"></i> M&eacute;decin traitant</span>
+    </div>
+
     <div class="row">
-  <div class="col-md-4" style="max-width:18%;margin-top: 3%;">
-    <div class="list-group" id="list-tab" role="tablist">
-      <a class="list-group-item list-group-item-action active" href="#list-dash" role="tab" aria-controls="home" data-toggle="list">Tableau de bord</a>
-      <a class="list-group-item list-group-item-action" href="#list-app" id="list-app-list" role="tab" data-toggle="list" aria-controls="home">RDV</a>
-      <a class="list-group-item list-group-item-action" href="#list-pres" id="list-pres-list" role="tab" data-toggle="list" aria-controls="home">Liste des ordonnances</a>
-      
-    </div><br>
-  </div>
-  <div class="col-md-8" style="margin-top: 3%;">
-    <div class="tab-content" id="nav-tabContent" style="width: 950px;">
-      <div class="tab-pane fade show active" id="list-dash" role="tabpanel" aria-labelledby="list-dash-list">
-        
-              <div class="container-fluid container-fullw bg-white" >
-              <div class="row">
+      <div class="col-md-3 mb-4">
+        <div class="sidebar-card">
+          <div class="list-group" id="list-tab" role="tablist">
+            <a class="list-group-item list-group-item-action active" href="#list-dash" role="tab" data-toggle="list"><i class="fa fa-dashboard"></i> Tableau de bord</a>
+            <a class="list-group-item list-group-item-action" href="#list-app" id="list-app-list" role="tab" data-toggle="list"><i class="fa fa-calendar"></i> Rendez-vous</a>
+            <a class="list-group-item list-group-item-action" href="#list-pres" id="list-pres-list" role="tab" data-toggle="list"><i class="fa fa-file-text"></i> Ordonnances</a>
+          </div>
+        </div>
+      </div>
 
-               <div class="col-sm-4" style="left: 10%">
-                  <div class="panel panel-white no-radius text-center">
-                    <div class="panel-body">
-                      <span class="fa-stack fa-2x"> <i class="fa fa-square fa-stack-2x text-primary"></i> <i class="fa fa-list fa-stack-1x fa-inverse"></i> </span>
-                      <h4 class="StepTitle" style="margin-top: 5%;">Voir les RDV</h4>
-                      <script>
-                        function clickDiv(id) {
-                          document.querySelector(id).click();
-                        }
-                      </script>                      
-                      <p class="links cl-effect-1">
-                        <a href="#list-app" onclick="clickDiv('#list-app-list')">
-                          Liste des RDV
-                        </a>
-                      </p>
-                    </div>
+      <div class="col-md-9 mb-4">
+        <div class="content-card">
+          <div class="tab-content" id="nav-tabContent">
+
+            <!-- DASHBOARD -->
+            <div class="tab-pane fade show active" id="list-dash" role="tabpanel">
+              <div class="row">
+                <div class="col-sm-6 mb-3">
+                  <div class="dash-card" onclick="document.getElementById('list-app-list').click()">
+                    <div class="icon-circle blue"><i class="fa fa-calendar"></i></div>
+                    <h5>Mes rendez-vous</h5>
+                    <p>Voir et g&eacute;rer les consultations</p>
                   </div>
                 </div>
-
-                <div class="col-sm-4" style="left: 15%">
-                  <div class="panel panel-white no-radius text-center">
-                    <div class="panel-body">
-                      <span class="fa-stack fa-2x"> <i class="fa fa-square fa-stack-2x text-primary"></i> <i class="fa fa-list-ul fa-stack-1x fa-inverse"></i> </span>
-                      <h4 class="StepTitle" style="margin-top: 5%;">Ordonnances</h4>
-                        
-                      <p class="links cl-effect-1">
-                        <a href="#list-pres" onclick="clickDiv('#list-pres-list')">
-                          Liste des ordonnances
-                        </a>
-                      </p>
-                    </div>
+                <div class="col-sm-6 mb-3">
+                  <div class="dash-card" onclick="document.getElementById('list-pres-list').click()">
+                    <div class="icon-circle green"><i class="fa fa-file-text"></i></div>
+                    <h5>Ordonnances</h5>
+                    <p>Consulter les prescriptions</p>
                   </div>
-                </div>    
+                </div>
+              </div>
+            </div>
 
-             </div>
-           </div>
-         </div>
-    
-
-    <div class="tab-pane fade" id="list-app" role="tabpanel" aria-labelledby="list-home-list">
-        
+            <!-- RDV -->
+            <div class="tab-pane fade" id="list-app" role="tabpanel">
+              <h4 class="mb-4" style="color:#342ac1;"><i class="fa fa-calendar"></i> Rendez-vous re&ccedil;us</h4>
+              <div class="table-responsive">
               <table class="table table-hover">
                 <thead>
                   <tr>
-                    <th scope="col">ID Patient</th>
-                    <th scope="col">ID RDV</th>
-                    <th scope="col">Pr&eacute;nom</th>
-                    <th scope="col">Nom</th>
-                    <th scope="col">Genre</th>
-                    <th scope="col">Email</th>
-                    <th scope="col">Contact</th>
-                    <th scope="col">Date du RDV</th>
-                    <th scope="col">Heure du RDV</th>
-                    <th scope="col">Statut</th>
-                    <th scope="col">Action</th>
-                    <th scope="col">Prescrire</th>
-
+                    <th>Patient</th>
+                    <th>Contact</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                    <th>Prescrire</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <?php 
+                  <?php
                     global $con;
                     $dname = $_SESSION['dname'];
                     $stmt = mysqli_prepare($con, "select pid,ID,fname,lname,gender,email,contact,appdate,apptime,userStatus,doctorStatus from appointmenttb where doctor=?");
@@ -179,189 +285,95 @@ if(isset($_GET['cancel']))
                     mysqli_stmt_execute($stmt);
                     $result = mysqli_stmt_get_result($stmt);
                     while ($row = mysqli_fetch_array($result)){
-                      ?>
-                      <tr>
-                      <td><?php echo htmlspecialchars($row['pid']);?></td>
-                        <td><?php echo htmlspecialchars($row['ID']);?></td>
-                        <td><?php echo htmlspecialchars($row['fname']);?></td>
-                        <td><?php echo htmlspecialchars($row['lname']);?></td>
-                        <td><?php echo htmlspecialchars($row['gender']);?></td>
-                        <td><?php echo htmlspecialchars($row['email']);?></td>
-                        <td><?php echo htmlspecialchars($row['contact']);?></td>
-                        <td><?php echo htmlspecialchars($row['appdate']);?></td>
-                        <td><?php echo htmlspecialchars($row['apptime']);?></td>
-                        <td>
-                    <?php if(($row['userStatus']==1) && ($row['doctorStatus']==1))  
-                    {
-                      echo "Actif";
-                    }
-                    if(($row['userStatus']==0) && ($row['doctorStatus']==1))  
-                    {
-                      echo "Annul&eacute; par le patient";
-                    }
-
-                    if(($row['userStatus']==1) && ($row['doctorStatus']==0))  
-                    {
-                      echo "Annul&eacute; par vous";
-                    }
-                        ?></td>
-
-                     <td>
-                        <?php if(($row['userStatus']==1) && ($row['doctorStatus']==1))  
-                        { ?>
-
-	                        <a href="doctor-panel.php?ID=<?php echo htmlspecialchars($row['ID'])?>&cancel=update&csrf_token=<?php echo $csrf_token; ?>" 
-                              onClick="return confirm('&Ecirc;tes-vous s&ucirc;r de vouloir annuler ?')"
-                              title="Annuler le rendez-vous"><button class="btn btn-danger">Annuler</button></a>
-	                        <?php } else {
-
-                                echo "Annul&eacute;";
-                                } ?>
-                        
-                        </td>
-
-                        <td>
-
-                        <?php if(($row['userStatus']==1) && ($row['doctorStatus']==1))  
-                        { ?>
-
-                        <a href="prescribe.php?pid=<?php echo htmlspecialchars($row['pid'])?>&ID=<?php echo htmlspecialchars($row['ID'])?>&fname=<?php echo htmlspecialchars($row['fname'])?>&lname=<?php echo htmlspecialchars($row['lname'])?>&appdate=<?php echo htmlspecialchars($row['appdate'])?>&apptime=<?php echo htmlspecialchars($row['apptime'])?>"
-                        title="Prescrire">
-                        <button class="btn btn-success">Prescrire</button></a>
-                        <?php } else {
-
-                            echo "-";
-                            } ?>
-                        
-                        </td>
-
-
-                      </tr></a>
-                    <?php }
+                  ?>
+                    <tr>
+                      <td><strong><?php echo htmlspecialchars($row['fname']).' '.htmlspecialchars($row['lname']); ?></strong><br><small class="text-muted"><?php echo htmlspecialchars($row['email']); ?></small></td>
+                      <td><?php echo htmlspecialchars($row['contact']); ?></td>
+                      <td><?php echo htmlspecialchars($row['appdate']); ?></td>
+                      <td><?php echo htmlspecialchars($row['apptime']); ?></td>
+                      <td>
+                        <?php
+                          if($row['userStatus']==1 && $row['doctorStatus']==1) echo '<span class="status-badge active">Actif</span>';
+                          elseif($row['userStatus']==0 && $row['doctorStatus']==1) echo '<span class="status-badge cancelled">Annul&eacute; patient</span>';
+                          elseif($row['userStatus']==1 && $row['doctorStatus']==0) echo '<span class="status-badge doctor-cancelled">Annul&eacute; par vous</span>';
+                        ?>
+                      </td>
+                      <td>
+                        <?php if($row['userStatus']==1 && $row['doctorStatus']==1){ ?>
+                          <a href="doctor-panel.php?ID=<?php echo htmlspecialchars($row['ID'])?>&cancel=update&csrf_token=<?php echo $csrf_token; ?>"
+                             onclick="return confirm('&Ecirc;tes-vous s&ucirc;r de vouloir annuler ?')"
+                             class="btn btn-outline-danger btn-sm">Annuler</a>
+                        <?php } else { ?>
+                          <span class="text-muted">—</span>
+                        <?php } ?>
+                      </td>
+                      <td>
+                        <?php if($row['userStatus']==1 && $row['doctorStatus']==1){ ?>
+                          <a href="prescribe.php?pid=<?php echo htmlspecialchars($row['pid']) ?>&ID=<?php echo htmlspecialchars($row['ID']) ?>&fname=<?php echo htmlspecialchars($row['fname']) ?>&lname=<?php echo htmlspecialchars($row['lname']) ?>&appdate=<?php echo htmlspecialchars($row['appdate']) ?>&apptime=<?php echo htmlspecialchars($row['apptime']) ?>"
+                             class="btn btn-success btn-sm"><i class="fa fa-plus-circle"></i> Prescrire</a>
+                        <?php } else { ?>
+                          <span class="text-muted">—</span>
+                        <?php } ?>
+                      </td>
+                    </tr>
+                  <?php }
                     mysqli_stmt_close($stmt);
-                    ?>
+                  ?>
                 </tbody>
               </table>
-        <br>
-      </div>
+              </div>
+            </div>
 
-      
-
-      <div class="tab-pane fade" id="list-pres" role="tabpanel" aria-labelledby="list-pres-list">
-        <table class="table table-hover">
+            <!-- ORDONNANCES -->
+            <div class="tab-pane fade" id="list-pres" role="tabpanel">
+              <h4 class="mb-4" style="color:#342ac1;"><i class="fa fa-file-text"></i> Prescriptions envoy&eacute;es</h4>
+              <div class="table-responsive">
+              <table class="table table-hover">
                 <thead>
                   <tr>
-                    
-                    <th scope="col">ID Patient</th>
-                    
-                    <th scope="col">Pr&eacute;nom</th>
-                    <th scope="col">Nom</th>
-                    <th scope="col">ID RDV</th>
-                    <th scope="col">Date du RDV</th>
-                    <th scope="col">Heure du RDV</th>
-                    <th scope="col">Maladie</th>
-                    <th scope="col">Allergie</th>
-                    <th scope="col">Prescrire</th>
+                    <th>Patient</th>
+                    <th>ID RDV</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Maladie</th>
+                    <th>Allergie</th>
+                    <th>Prescription</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <?php 
-
+                  <?php
                     global $con;
-
                     $stmt = mysqli_prepare($con, "select pid,fname,lname,ID,appdate,apptime,disease,allergy,prescription from prestb where doctor=?");
                     mysqli_stmt_bind_param($stmt, "s", $doctor);
                     mysqli_stmt_execute($stmt);
                     $result = mysqli_stmt_get_result($stmt);
-                    if(!$result){
-                      echo mysqli_error($con);
-                    }
-                    
-
                     while ($row = mysqli_fetch_array($result)){
                   ?>
-                      <tr>
-                        <td><?php echo htmlspecialchars($row['pid']);?></td>
-                        <td><?php echo htmlspecialchars($row['fname']);?></td>
-                        <td><?php echo htmlspecialchars($row['lname']);?></td>
-                        <td><?php echo htmlspecialchars($row['ID']);?></td>
-                        
-                        <td><?php echo htmlspecialchars($row['appdate']);?></td>
-                        <td><?php echo htmlspecialchars($row['apptime']);?></td>
-                        <td><?php echo htmlspecialchars($row['disease']);?></td>
-                        <td><?php echo htmlspecialchars($row['allergy']);?></td>
-                        <td><?php echo htmlspecialchars($row['prescription']);?></td>
-                    
-                      </tr>
-                    <?php }
+                    <tr>
+                      <td><strong><?php echo htmlspecialchars($row['fname']).' '.htmlspecialchars($row['lname']); ?></strong><br><small class="text-muted">ID: <?php echo htmlspecialchars($row['pid']); ?></small></td>
+                      <td><?php echo htmlspecialchars($row['ID']); ?></td>
+                      <td><?php echo htmlspecialchars($row['appdate']); ?></td>
+                      <td><?php echo htmlspecialchars($row['apptime']); ?></td>
+                      <td><?php echo htmlspecialchars($row['disease']); ?></td>
+                      <td><?php echo htmlspecialchars($row['allergy']); ?></td>
+                      <td style="max-width:250px;"><?php echo htmlspecialchars($row['prescription']); ?></td>
+                    </tr>
+                  <?php }
                     mysqli_stmt_close($stmt);
-                    ?>
-                </tbody>
-              </table>
-      </div>
-
-
-
-
-      <div class="tab-pane fade" id="list-app" role="tabpanel" aria-labelledby="list-pat-list">
-        
-              <table class="table table-hover">
-                <thead>
-                  <tr>
-                    <th scope="col">Pr&eacute;nom</th>
-                    <th scope="col">Nom</th>
-                    <th scope="col">Email</th>
-                    <th scope="col">Contact</th>
-                    <th scope="col">M&eacute;decin</th>
-                    <th scope="col">Honoraires</th>
-                    <th scope="col">Date du RDV</th>
-                    <th scope="col">Heure du RDV</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php 
-
-                    global $con;
-
-                    $stmt = mysqli_prepare($con, "select * from appointmenttb");
-                    mysqli_stmt_execute($stmt);
-                    $result = mysqli_stmt_get_result($stmt);
-                    while ($row = mysqli_fetch_array($result)){
                   ?>
-                      <tr>
-                        <td><?php echo htmlspecialchars($row['fname']);?></td>
-                        <td><?php echo htmlspecialchars($row['lname']);?></td>
-                        <td><?php echo htmlspecialchars($row['email']);?></td>
-                        <td><?php echo htmlspecialchars($row['contact']);?></td>
-                        <td><?php echo htmlspecialchars($row['doctor']);?></td>
-                        <td><?php echo number_format($row['docFees'], 0, ',', ' ');?> GNF</td>
-                        <td><?php echo htmlspecialchars($row['appdate']);?></td>
-                        <td><?php echo htmlspecialchars($row['apptime']);?></td>
-                      </tr>
-                    <?php }
-                    mysqli_stmt_close($stmt);
-                    ?>
                 </tbody>
               </table>
-        <br>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </div>
-
-
-
-
-
-      <div class="tab-pane fade" id="list-messages" role="tabpanel" aria-labelledby="list-messages-list">...</div>
-      <div class="tab-pane fade" id="list-settings" role="tabpanel" aria-labelledby="list-settings-list">...</div>
-       <div class="tab-pane fade" id="list-attend" role="tabpanel" aria-labelledby="list-attend-list">...</div>
     </div>
   </div>
-</div>
-   </div>
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.10.1/sweetalert2.all.min.js"></script>
-  </body>
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
 </html>
